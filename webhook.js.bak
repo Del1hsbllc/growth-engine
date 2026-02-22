@@ -1,0 +1,52 @@
+require('dotenv').config();
+const express = require('express');
+const { handleNewMedia } = require('./orchestrator');
+
+const app = express();
+app.use(express.json());
+
+// ── Sanity-check home route ────────────────────────────────────────────────
+app.get('/', (req, res) => res.send('👌 Webhook server online'));
+
+// 1️⃣ Verification endpoint (GET)
+app.get('/webhook', (req, res) => {
+  const { mode, verify_token: token, challenge } = req.query;
+  if (mode === 'subscribe' && token === process.env.INSTAGRAM_VERIFY_TOKEN) {
+    console.log('✅ Webhook verified');
+    return res.status(200).send(challenge);
+  }
+  console.warn('⚠️ Webhook verification failed');
+  res.sendStatus(403);
+});
+
+// 2️⃣ Event receiver (POST)
+app.post('/webhook', (req, res) => {
+  console.log('––> Received Webhook POST:', JSON.stringify(req.body, null, 2));
+
+  try {
+    for (const entry of req.body.entry || []) {
+      for (const change of entry.changes || []) {
+        if (change.field === 'feed' && change.value.verb === 'add') {
+          console.log(`🔔 New feed post detected: ${change.value.post_id}`);
+          handleNewMedia({ media_id: change.value.post_id })
+            .catch(err => console.error('❌ handleNewMedia error:', err));
+        } else if (change.field === 'media' && change.value) {
+          const { ig_id, media_id, permalink } = change.value;
+          console.log(`🔔 New media event: ${media_id}`);
+          handleNewMedia({ ig_id, media_id, permalink })
+            .catch(err => console.error('❌ handleNewMedia error:', err));
+        }
+      }
+    }
+  } catch (err) {
+    console.error('❌ Failed to dispatch webhook:', err);
+  }
+
+  res.sendStatus(200);
+});
+
+// Start server
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => {
+  console.log(`🚀 Webhook server running on http://localhost:${PORT}`);
+});
