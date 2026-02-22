@@ -1,0 +1,22 @@
+{
+  "services": [
+    {
+      "id_service": 1001,
+      "public_name": "US VIP Service",
+      "platforms": ["Instagram"],
+      "status": "active",
+      "geo": "USA",
+      "rating": 4.8,
+      "speed_score": 1500
+    },
+    {
+      "id_service": 1002,
+      "public_name": "Global Basic",
+      "platforms": ["instagram"],
+      "status": "active",
+      "geo": "Worldwide",
+      "rating": 4.2,
+      "speed_score": 800
+    }
+  ]
+}

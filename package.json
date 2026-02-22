@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "main": "orchestrator.js",
   "scripts": {
+    "prestart": "node scripts/fetch-qq-services.js",
     "start": "node orchestrator.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node scripts/test-chatgpt-env.js && node service-test.js && node scripts/test-qq-services.js && node scripts/test-analyze-ratios.js","test:pick":"node scripts/test-pick-qq-services.js"
   },
   "keywords": [],
   "author": "",
@@ -15,7 +16,15 @@
     "body-parser": "^2.2.0",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
-    "inquirer": "^12.6.0",
-    "node-schedule": "^2.1.1"
+    "fs-extra": "^11.3.0",
+    "inquirer": "^12.6.1",
+    "node-schedule": "^2.1.1",
+    "openai": "^4.98.0",
+    "puppeteer": "^24.10.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "eslint": "^9.26.0",
+    "globals": "^16.1.0"
   }
 }
