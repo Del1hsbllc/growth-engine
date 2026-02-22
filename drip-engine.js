@@ -181,6 +181,8 @@ async function checkAndDrip(submissionId) {
 
 // drip-engine.js
 
+// Reserved for future monitor/inject flow
+// eslint-disable-next-line no-unused-vars
 async function _monitorAndInject(_submissionId) {
   if (process.env.TEST_MODE === 'true') {
     console.log('ℹ️ [drip-engine] TEST_MODE → skipping monitorAndInject.');

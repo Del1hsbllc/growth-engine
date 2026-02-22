@@ -119,8 +119,6 @@ const {
 } = require('./fb-ad-client');
 const { likeWithCreators, commentWithCreators } = require('./creator-client');
 
-/**
- * Fully builds and launches a retargeting Ad:
 // ENV validation
 const { POST_URL, VIEW_TARGET: VT_RAW, TEST_MODE: TM_RAW } = process.env;
 if (

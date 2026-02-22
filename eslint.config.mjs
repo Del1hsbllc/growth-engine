@@ -7,4 +7,5 @@ export default defineConfig([
   { files: ["**/*.{js,mjs,cjs}"], extends: [js.configs.recommended] },
   { files: ["**/*.js"], languageOptions: { sourceType: "script" } },
   { files: ["**/*.{js,mjs,cjs}"], languageOptions: { globals: { ...globals.node } } },
+  { files: ["prompts.js"], languageOptions: { sourceType: "module" } },
 ]);
